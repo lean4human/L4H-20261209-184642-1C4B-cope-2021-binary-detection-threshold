@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-184642-1C4B-cope-2021-binary-detection-threshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Alice and Bob each have $m$ measurement inputs, and each successful measurement returns a bit. For a no-signalling conditional distribution $p(a,b\\mid x,y)$ and a common efficiency $\\eta\\in[0,1]$, let $p_\\eta$ be the table obtained by independently replacing each party’s output by the failure symbol $F$ with probability $1-\\eta$.\n\nLet $\\eta^*(m)$ be the supremum of the efficiencies $\\eta\\in[0,1]$ for which $p_\\eta$ is local for every binary-output no-signalling table $p$ with these inputs. Determine whether Cope’s conjectured equality\n$$\n\\eta^*(m)=\\frac{4}{m+4}\n$$\nholds for every integer $m\\ge2$.",
+          "title": "Cope’s symmetric binary-outcome no-signalling detection threshold conjecture",
+          "value": "The equality would identify the largest common detection efficiency at which a local hidden-variable model can reproduce every binary-output no-signalling table after independent loss."
+        },
+        "zh": {
+          "statement": "Alice 和 Bob 各有 $m$ 个测量输入，每次成功测量返回一个比特。给定无信号条件分布 $p(a,b\\mid x,y)$ 和共同检测效率 $\\eta\\in[0,1]$，每方独立地以概率 $1-\\eta$ 将输出替换成失败符号 $F$，所得条件分布记为 $p_\\eta$。\n\n设 $\\eta^*(m)$ 为使得所有这类二元输出无信号分布 $p$ 对应的 $p_\\eta$ 都是局域分布的效率 $\\eta\\in[0,1]$ 的上确界。Cope 猜想等式\n$$\n\\eta^*(m)=\\frac{4}{m+4}\n$$\n对每个整数 $m\\ge2$ 成立。判断该猜想是否成立。",
+          "title": "Cope 的对称二元输出无信号检测阈值猜想",
+          "value": "该等式若成立，就给出了双方采用同一检测效率时，局域隐变量模型仍能复现所有这类二元输出无信号分布经独立损失后所得数据的最大效率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas Cope"
+        ],
+        "locator": "Printed p. 6, “Comparison to Numerically Known No-Signalling Thresholds” (§4.3 in the archive), paragraph beginning “In order to prove that our conjecture”. The conclusions restate the conjecture on p. 7.",
+        "path": "README.md",
+        "prior_credit": "Thomas Cope derived the symmetric lower bound $4/(m+4)$ in the cited paper and conjectured equality. The TrureTuring team subsequently formalized a refutation. At $m=13$ the fixed Lean result gives a counterexample using the lower bound $6/25>4/17$.",
+        "revision": "6bfc06517a6749506e717bc927e39e78451ee495",
+        "sha256": "85de95049f05883dc7e823e64a376244594e5b9725624112253de8bc9ef28058"
+      },
+      "state": "preparing",
+      "target_digest": "8e3511a19ac44b5967256e0e28b3606595b5f1373b9edf90be65b17c2f86d066"
+    }
+  }
 }
