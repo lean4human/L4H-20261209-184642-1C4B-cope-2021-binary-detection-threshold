@@ -24,6 +24,30 @@
           "value": "该等式若成立，就给出了双方采用同一检测效率时，局域隐变量模型仍能复现所有这类二元输出无信号分布经独立损失后所得数据的最大效率。"
         }
       },
+      "review": {
+        "boundary_cases": "The interval includes η = 0, which always produces the all-failure local box, and η = 1, which embeds the original table without erasure. The first admitted input count is m = 2. The denominator m + 4 is positive throughout this domain.",
+        "correspondence": {
+          "conclusion": "The frozen proposition sets the symmetric threshold equal to 4/(m+4) for every m ≥ 2. The workspace’s two submission directions verify either this proposition or its logical negation.",
+          "correspondence": "At fixed η loss preserves normalized convex combinations. Locality of all lossy vertices is equivalent to locality of all lossy boxes. Independent further erasure keeps the efficiency sets downward, so the common supremum equals Cope’s minimum over vertex thresholds.",
+          "definitions": "The frozen manuscript and target use finite conditional bit distributions, own-input-only marginals, independent common loss into Option Bool and finite convex mixtures of deterministic local response pairs.",
+          "hypotheses": "For each m ≥ 2 the two parties have m inputs each. A single real η in [0,1] is admissible if every normalized, nonnegative, no-signalling bit table is local after the loss channel at η.",
+          "reviewer": "site-review-Xp0Nfg-xQqPu4iW2aVY-aBK-b1NUdOEN0H26jAGszU4",
+          "scope": "The target covers the symmetric binary-output conjecture. The quantum witness question, asymmetric strategies, higher-output extensions and the asymmetric failure-outcome distinction have separate source coordinates.",
+          "source_statement": "Cope’s arXiv:2005.03344v3, printed p. 6, conjectures 4/(m+4) as the symmetric no-signalling threshold. The p. 7 question about a witnessing family concerns the proposed certificate for this same equality."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib and uses finite sums, real order and the real supremum. The source correspondence uses finite convexity and sequential independent erasure. The later pinned TrureTuring theorem is relevant to the disproof submission.",
+        "domains": "Natural m with lower bound 2 represents the integer range stated in the README. Fin m indexes each party’s inputs. Bool gives the original outcomes and Option Bool represents the outcomes after loss. Probabilities and efficiencies are real.",
+        "evidence": {
+          "audit_sha256": "ae368d25ee1f89a4163c5430e3d335bf9ae04a2b6b5c0fd4414e8fdb7a52975d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "69e6e479f6f98d95c5279711b9fefb42272608cbe98b79b789df192a400a00f9"
+        },
+        "nonvacuity": "Deterministic constant bit boxes witness nonempty no-signalling domains and η = 0 witnesses a nonempty admissible set for each input count. Efficiencies are bounded by 1, so the real supremum is taken over a nonempty bounded set.",
+        "preparer": "site-publication-6bfc06517a6749506e717bc927e39e78451ee495",
+        "reviewer": "site-review-Xp0Nfg-xQqPu4iW2aVY-aBK-b1NUdOEN0H26jAGszU4",
+        "source_sha256": "85de95049f05883dc7e823e64a376244594e5b9725624112253de8bc9ef28058",
+        "target_digest": "8e3511a19ac44b5967256e0e28b3606595b5f1373b9edf90be65b17c2f86d066"
+      },
       "source": {
         "authors": [
           "Thomas Cope"
@@ -34,7 +58,7 @@
         "revision": "6bfc06517a6749506e717bc927e39e78451ee495",
         "sha256": "85de95049f05883dc7e823e64a376244594e5b9725624112253de8bc9ef28058"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8e3511a19ac44b5967256e0e28b3606595b5f1373b9edf90be65b17c2f86d066"
     }
   }
