@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least admitted input count is m = 2, so there are two distinct choices for each party and four detected output pairs.",
+      "clause": "scenario",
+      "conclusion": "The symmetric bipartite scenario is (m,m,2,2) before loss. The loss model adds a third output to each party.",
+      "definitions": "The four arguments of p represent the two inputs followed by the two ordinary outputs. Each Bool is identified with the set {0,1}.",
+      "dependencies": "Fin and Bool give finite sums over the indicated sets. The real codomain provides the ordinary arithmetic of probabilities.",
+      "hypotheses": "The statement fixes equal input counts and two ordinary outcomes per party. The predicate accepts real-valued tables and imposes probability constraints separately.",
+      "nonvacuity": "An all-zero deterministic response on both sides gives a valid conditional distribution at every admitted input count.",
+      "quantifiers": "For each natural m in the target domain, both measurement indices range over all of Fin m and both detected outputs range over Bool.",
+      "scope_and_credit": "Cope defines the bipartite finite scenario on printed p. 2. The conjecture on p. 6 specializes it to equal input counts and binary detected outputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero probabilities are permitted. Nonnegativity and the unit sum also imply that each individual entry is at most one.",
+      "clause": "conditional-probabilities",
+      "conclusion": "With the marginal equations, these are the probability conditions in cope2021IsNSBox. Normalization is per input pair.",
+      "definitions": "The sum enumerates both Boolean outcomes of Alice and both Boolean outcomes of Bob, giving four entries for each conditional probability table.",
+      "dependencies": "The finite Bool sums use BigOperators and real addition. Finite sums over detected outcomes appear in the marginal and loss definitions.",
+      "hypotheses": "The README explicitly requires every entry to be nonnegative and each four-entry table to have sum one.",
+      "nonvacuity": "Putting all mass on one outcome pair for all inputs satisfies both probability conditions and both marginal constraints.",
+      "quantifiers": "Nonnegativity is pointwise for every x, y, a and b. The total is separately normalized for each fixed input pair x, y.",
+      "scope_and_credit": "Cope works with a conditional probability distribution in the preliminaries on pp. 1–2. The README and Lean make normalization and positivity explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A marginal may vanish and may depend on its own setting. The Lean equalities allow both cases, including deterministic responses that vary with their own input.",
+      "clause": "no-signalling-marginals",
+      "conclusion": "The first Lean equality removes dependence of Alice’s marginal on Bob’s setting and the second removes dependence of Bob’s marginal on Alice’s setting.",
+      "definitions": "The two marginal sums implement p_A(a|x) and p_B(b|y). Cope’s printed equations (1) and (2) pair the sums with the wrong varied input.",
+      "dependencies": "Each equality uses a finite sum over the remote party’s two outcomes, with that party’s input varied and the local input and output held fixed.",
+      "hypotheses": "The intended condition follows from the no-communication prose on p. 2 and the local marginals p(a|x) and p(b|y) used in equation (3).",
+      "nonvacuity": "Every deterministic pair with each response depending only on its own setting yields these marginal equalities, including nonconstant local response functions.",
+      "quantifiers": "For every fixed x and a, Alice’s sum over b is unchanged across all y and y′. For every fixed y and b, Bob’s sum over a is unchanged across all x and x′.",
+      "scope_and_credit": "The condition is attributed to Cope’s p. 2 no-communication model and equation (3). The audit records the index slip in the displayed equations (1)–(2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At η = 0 the result is the all-failure distribution. At η = 1 it is the original box embedded in the augmented outcome alphabet.",
+      "clause": "independent-common-loss",
+      "conclusion": "The some/some branch uses the joint table, some/none sums over Bob’s bit, none/some sums over Alice’s bit, and none/none uses joint failure.",
+      "definitions": "Option Bool uses some for the detected bit and none for F. The weights are η² for two successes, η(1−η) times the surviving marginal for either one, and (1−η)² for two failures.",
+      "dependencies": "The single-failure terms use the finite marginals above. No signalling lets each surviving marginal be indexed by its own setting alone.",
+      "hypotheses": "Both efficiencies equal η and the erasures are independent. The threshold definition restricts η to the closed unit interval and supplies a normalized no-signalling p.",
+      "nonvacuity": "Both efficiency endpoints and interior values are available. For normalized p the total after loss is η² + 2η(1−η) + (1−η)² = 1.",
+      "quantifiers": "A single real η applies to both parties for every input and outcome. The four branches cover the Cartesian product of their detected and failed outcomes.",
+      "scope_and_credit": "The four branches reproduce Cope’s p. 2 equation (3). The frozen README lists Alice-only success before Bob-only success.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weights can vanish. A single weight of one gives any deterministic response pair, including the all-failure strategy.",
+      "clause": "locality",
+      "conclusion": "The pointwise weighted indicator sum is exactly the convex combination in the README and characterizes the lossy table’s membership in the local polytope.",
+      "definitions": "The finite strategies are pairs of functions Fin m → Option Bool. Each response indicator is one exactly when both functions return the nominated outputs at their own inputs.",
+      "dependencies": "Finiteness of inputs and outputs makes the set of deterministic response pairs finite. BigOperators gives the sum without a bound on the support beyond that finiteness.",
+      "hypotheses": "Weights are nonnegative and sum to one. Each deterministic response receives only the input belonging to its own party and can return failure.",
+      "nonvacuity": "The all-failure response pair is an explicit member, and its unit weight reconstructs the loss output at η = 0 for any box.",
+      "quantifiers": "One global weight function on all pairs of deterministic response functions is chosen for a fixed lossy table and used at every x, y and outcome pair.",
+      "scope_and_credit": "Cope describes local distributions as convex combinations of finitely many deterministic response distributions on p. 2 before equation (3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The admissible set contains η = 0 and is bounded by 1. For η > 0, further independent erasure with retention η′/η realizes every 0 ≤ η′ ≤ η and preserves locality.",
+      "clause": "universal-threshold",
+      "conclusion": "Each vertex’s admissible efficiencies form a downward interval. Their finite intersection has supremum equal to the minimum of their individual suprema, Cope’s η* on p. 3.",
+      "definitions": "Lean takes the real supremum of this admissible set. For each η the loss map preserves convex combinations, so locality for all boxes is equivalent to locality for all vertices.",
+      "dependencies": "This correspondence uses the finite vertex decomposition, convexity of the local polytope and preservation of locality under a local output channel. These justify the source interpretation of sSup.",
+      "hypotheses": "The same η belongs to [0,1] and is tested on every p satisfying cope2021IsNSBox. The local decomposition may depend on p and η and uses common weights across settings.",
+      "nonvacuity": "Both the no-signalling polytope and the η set are nonempty, as witnessed by a deterministic bit box and by the all-failure model at η = 0.",
+      "quantifiers": "For fixed m, one η is admissible exactly when every binary no-signalling p is local after the common independent loss at that η.",
+      "scope_and_credit": "Cope defines η* as the minimum over extremal thresholds below Table I. The all-box formulation uses the same threshold in the symmetric binary-output setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 2 the formula gives 2/3, in agreement with Table I. At m = 4 the formula is defined and Cope’s p. 5 footnote explains the cancellation in the bound.",
+      "clause": "conjectured-equality",
+      "conclusion": "The Lean proposition is the full universal equality. Its negation, which the README permits as a disproof, follows from a single eligible input count where the equality fails.",
+      "definitions": "The equation compares the symmetric no-signalling threshold just defined with 4 divided by m + 4. The equation has real-valued sides.",
+      "dependencies": "The proposition depends on cope2021EtaStar and the definitions it uses. The pinned upstream disproof is a later answer and a separate submission to this target.",
+      "hypotheses": "The domain uses equal numbers of inputs and two detected outputs on each side. The source’s above-threshold Bell inequality is a proposed certificate for the equality.",
+      "nonvacuity": "The domain includes m = 2 and m = 13. The lower bound at m = 13 in the fixed upstream declaration rules out equality at that input count.",
+      "quantifiers": "The target quantifies over every natural number m with 2 ≤ m. This is the same range as the README’s integers m ≥ 2.",
+      "scope_and_credit": "Cope gives the symmetric lower bound on pp. 3 and 5 and conjectures equality on p. 6. The TrureTuring team is credited separately for the pinned Lean refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "69e6e479f6f98d95c5279711b9fefb42272608cbe98b79b789df192a400a00f9",
+  "repository": "lean4human/L4H-20261209-184642-1C4B-cope-2021-binary-detection-threshold",
+  "reviewer_operation": "site-review-Xp0Nfg-xQqPu4iW2aVY-aBK-b1NUdOEN0H26jAGszU4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean fragments account for the symmetric scenario, conditional probability axioms, both no-signalling equations, all four independent-loss branches, the deterministic local mixture, the universal real threshold and the equality for every m ≥ 2. In the fixed paper, the no-communication prose and equation (3) determine the standard marginal independences despite the swapped summation and varied-input pairing in equations (1) and (2). The loss map preserves convex mixtures and further erasure preserves locality, so the supremum of the common admissible set equals the minimum of the finitely many extremal thresholds. Cope’s lower bound and proposed Bell certificates explain the equality and its direction. A later fixed Lean declaration addresses the negation of the complete equality. The paper’s separate quantum, asymmetric and higher-output questions have their own scopes.",
+  "source_digest": "85de95049f05883dc7e823e64a376244594e5b9725624112253de8bc9ef28058",
+  "target_id": "proposition"
+}

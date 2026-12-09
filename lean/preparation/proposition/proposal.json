@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Alice and Bob each have $m$ measurement inputs, and each successful measurement returns a bit.",
+      "id": "scenario",
+      "lean_fragment": "def cope2021IsNSBox {m : ℕ} (p : Fin m → Fin m → Bool → Bool → ℝ) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $(x,y)$ the four entries of $p$ are nonnegative and sum to one.",
+      "id": "conditional-probabilities",
+      "lean_fragment": "  (∀ x y a b, 0 ≤ p x y a b) ∧\n  (∀ x y, ∑ a, ∑ b, p x y a b = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The marginal $p_A(a\\mid x)=\\sum_b p(a,b\\mid x,y)$ is independent of $y$, and $p_B(b\\mid y)=\\sum_a p(a,b\\mid x,y)$ is independent of $x$.",
+      "id": "no-signalling-marginals",
+      "lean_fragment": "  (∀ x y y' a, ∑ b, p x y a b = ∑ b, p x y' a b) ∧\n  (∀ x x' y b, ∑ a, p x y a b = ∑ a, p x' y a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The loss model specifies all four cases by\n$$\n\\begin{aligned}\np_\\eta(a,b\\mid x,y)&=\\eta^2p(a,b\\mid x,y),\\\\\np_\\eta(a,F\\mid x,y)&=\\eta(1-\\eta)p_A(a\\mid x),\\\\\np_\\eta(F,b\\mid x,y)&=\\eta(1-\\eta)p_B(b\\mid y),\\\\\np_\\eta(F,F\\mid x,y)&=(1-\\eta)^2.\n\\end{aligned}\n$$",
+      "id": "independent-common-loss",
+      "lean_fragment": "def cope2021Lossy {m : ℕ} (η : ℝ) (p : Fin m → Fin m → Bool → Bool → ℝ) :\n    Fin m → Fin m → Option Bool → Option Bool → ℝ :=\n  fun x y a b => match a, b with\n  | some a, some b => η ^ 2 * p x y a b\n  | some a, none => η * (1 - η) * ∑ b, p x y a b\n  | none, some b => η * (1 - η) * ∑ a, p x y a b\n  | none, none => (1 - η) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Locality means that $p_\\eta$ is a convex combination of deterministic response pairs $(f,g)$, where $f$ depends only on $x$, $g$ depends only on $y$, and both take values in $\\{0,1,F\\}$. The mixture weights are independent of the inputs.",
+      "id": "locality",
+      "lean_fragment": "def cope2021IsLocal {m : ℕ} (q : Fin m → Fin m → Option Bool → Option Bool → ℝ) : Prop :=\n  ∃ w : ((Fin m → Option Bool) × (Fin m → Option Bool)) → ℝ,\n    (∀ s, 0 ≤ w s) ∧\n    (∑ s, w s = 1) ∧\n    (∀ x y a b, q x y a b = ∑ s, w s *\n      (if s.1 x = a ∧ s.2 y = b then 1 else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\eta^*(m)$ be the supremum of the efficiencies $\\eta\\in[0,1]$ for which $p_\\eta$ is local for every binary-output no-signalling table $p$ with these inputs.",
+      "id": "universal-threshold",
+      "lean_fragment": "noncomputable def cope2021EtaStar (m : ℕ) : ℝ :=\n  sSup {η : ℝ | 0 ≤ η ∧ η ≤ 1 ∧\n    ∀ p : Fin m → Fin m → Bool → Bool → ℝ, cope2021IsNSBox p → cope2021IsLocal (cope2021Lossy η p)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether Cope’s conjectured equality\n$$\n\\eta^*(m)=\\frac{4}{m+4}\n$$\nholds for every integer $m\\ge2$.",
+      "id": "conjectured-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m → cope2021EtaStar m = 4 / (m + 4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6bfc06517a6749506e717bc927e39e78451ee495",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses Cope’s equality with a real supremum over universally admissible efficiencies, and permits a proof of the equality or a disproof by an eligible input count.",
+      "credit": "Thomas Cope derived the lower bound and conjectured equality in The Binary-Outcome Detection Loophole. The TrureTuring team later formalized a refutation using the case of thirteen inputs per party.",
+      "motivation": "The detection threshold determines the largest common efficiency at which every observed binary-output no-signalling correlation in the given scenario still admits a local hidden-variable model after independent losses.",
+      "statement": "Alice and Bob each have $m$ measurement inputs, and each successful measurement returns a bit. For a no-signalling conditional distribution $p(a,b\\mid x,y)$ and a common efficiency $\\eta\\in[0,1]$, let $p_\\eta$ be the table obtained by independently replacing each party’s output by the failure symbol $F$ with probability $1-\\eta$.\n\nLet $\\eta^*(m)$ be the supremum of the efficiencies $\\eta\\in[0,1]$ for which $p_\\eta$ is local for every binary-output no-signalling table $p$ with these inputs. Determine whether Cope’s conjectured equality\n$$\n\\eta^*(m)=\\frac{4}{m+4}\n$$\nholds for every integer $m\\ge2$.",
+      "title": "Cope’s symmetric binary-outcome no-signalling detection threshold conjecture"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题对使所有无信号分布在独立损失后仍局域的效率取实数上确界，并表达 Cope 关于所有适用输入数的等式猜想。",
+      "credit": "Thomas Cope 在《The Binary-Outcome Detection Loophole》中给出对称情形的下界并猜想等号成立。TrureTuring 团队随后在 Lean 中使用双方各有十三个输入的情形否证了猜想。",
+      "motivation": "该阈值决定了在双方以相同效率独立检测的模型中，局域隐变量模型仍能复现该场景下所有二元输出无信号分布的最大效率。",
+      "statement": "Alice 和 Bob 各有 $m$ 个测量输入，每次成功测量返回一个比特。给定无信号条件分布 $p(a,b\\mid x,y)$ 和共同检测效率 $\\eta\\in[0,1]$，每方独立地以概率 $1-\\eta$ 将输出替换成失败符号 $F$，所得条件分布记为 $p_\\eta$。\n\n设 $\\eta^*(m)$ 为使得所有这类二元输出无信号分布 $p$ 对应的 $p_\\eta$ 都是局域分布的效率 $\\eta\\in[0,1]$ 的上确界。Cope 猜想等式\n$$\n\\eta^*(m)=\\frac{4}{m+4}\n$$\n对每个整数 $m\\ge2$ 成立。判断该猜想是否成立。",
+      "title": "Cope 的对称二元输出无信号检测阈值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-184642-1C4B-cope-2021-binary-detection-threshold",
+  "review_scope": {
+    "boundary_cases": "The interval includes η = 0, which always produces the all-failure local box, and η = 1, which embeds the original table without erasure. The first admitted input count is m = 2. The denominator m + 4 is positive throughout this domain.",
+    "correspondence": {
+      "conclusion": "The frozen proposition sets the symmetric threshold equal to 4/(m+4) for every m ≥ 2. The workspace’s two submission directions verify either this proposition or its logical negation.",
+      "correspondence": "At fixed η loss preserves normalized convex combinations. Locality of all lossy vertices is equivalent to locality of all lossy boxes. Independent further erasure keeps the efficiency sets downward, so the common supremum equals Cope’s minimum over vertex thresholds.",
+      "definitions": "The frozen manuscript and target use finite conditional bit distributions, own-input-only marginals, independent common loss into Option Bool and finite convex mixtures of deterministic local response pairs.",
+      "hypotheses": "For each m ≥ 2 the two parties have m inputs each. A single real η in [0,1] is admissible if every normalized, nonnegative, no-signalling bit table is local after the loss channel at η.",
+      "reviewer": "site-review-Xp0Nfg-xQqPu4iW2aVY-aBK-b1NUdOEN0H26jAGszU4",
+      "scope": "The target covers the symmetric binary-output conjecture. The quantum witness question, asymmetric strategies, higher-output extensions and the asymmetric failure-outcome distinction have separate source coordinates.",
+      "source_statement": "Cope’s arXiv:2005.03344v3, printed p. 6, conjectures 4/(m+4) as the symmetric no-signalling threshold. The p. 7 question about a witnessing family concerns the proposed certificate for this same equality."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib and uses finite sums, real order and the real supremum. The source correspondence uses finite convexity and sequential independent erasure. The later pinned TrureTuring theorem is relevant to the disproof submission.",
+    "domains": "Natural m with lower bound 2 represents the integer range stated in the README. Fin m indexes each party’s inputs. Bool gives the original outcomes and Option Bool represents the outcomes after loss. Probabilities and efficiencies are real.",
+    "nonvacuity": "Deterministic constant bit boxes witness nonempty no-signalling domains and η = 0 witnesses a nonempty admissible set for each input count. Efficiencies are bounded by 1, so the real supremum is taken over a nonempty bounded set.",
+    "preparer": "site-publication-6bfc06517a6749506e717bc927e39e78451ee495",
+    "reviewer": "site-review-Xp0Nfg-xQqPu4iW2aVY-aBK-b1NUdOEN0H26jAGszU4",
+    "source_sha256": "85de95049f05883dc7e823e64a376244594e5b9725624112253de8bc9ef28058",
+    "target_digest": "8e3511a19ac44b5967256e0e28b3606595b5f1373b9edf90be65b17c2f86d066"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas Cope"
+    ],
+    "locator": "Printed p. 6, “Comparison to Numerically Known No-Signalling Thresholds” (§4.3 in the archive), paragraph beginning “In order to prove that our conjecture”. The conclusions restate the conjecture on p. 7.",
+    "path": "README.md",
+    "prior_credit": "Thomas Cope derived the symmetric lower bound $4/(m+4)$ in the cited paper and conjectured equality. The TrureTuring team subsequently formalized a refutation. At $m=13$ the fixed Lean result gives a counterexample using the lower bound $6/25>4/17$.",
+    "revision": "6bfc06517a6749506e717bc927e39e78451ee495",
+    "sha256": "85de95049f05883dc7e823e64a376244594e5b9725624112253de8bc9ef28058"
+  },
+  "source_digest": "85de95049f05883dc7e823e64a376244594e5b9725624112253de8bc9ef28058",
+  "sources": {
+    "README.md": {
+      "sha256": "85de95049f05883dc7e823e64a376244594e5b9725624112253de8bc9ef28058"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Two parties with m inputs each and binary outputs, with no signalling. -/\ndef cope2021IsNSBox {m : ℕ} (p : Fin m → Fin m → Bool → Bool → ℝ) : Prop :=\n  (∀ x y a b, 0 ≤ p x y a b) ∧\n  (∀ x y, ∑ a, ∑ b, p x y a b = 1) ∧\n  (∀ x y y' a, ∑ b, p x y a b = ∑ b, p x y' a b) ∧\n  (∀ x x' y b, ∑ a, p x y a b = ∑ a, p x' y a b)\n\n/-- Independent loss at common efficiency η. The output none denotes failure. -/\ndef cope2021Lossy {m : ℕ} (η : ℝ) (p : Fin m → Fin m → Bool → Bool → ℝ) :\n    Fin m → Fin m → Option Bool → Option Bool → ℝ :=\n  fun x y a b => match a, b with\n  | some a, some b => η ^ 2 * p x y a b\n  | some a, none => η * (1 - η) * ∑ b, p x y a b\n  | none, some b => η * (1 - η) * ∑ a, p x y a b\n  | none, none => (1 - η) ^ 2\n\n/-- Local tables are probability mixtures of pairs of deterministic responses. -/\ndef cope2021IsLocal {m : ℕ} (q : Fin m → Fin m → Option Bool → Option Bool → ℝ) : Prop :=\n  ∃ w : ((Fin m → Option Bool) × (Fin m → Option Bool)) → ℝ,\n    (∀ s, 0 ≤ w s) ∧\n    (∑ s, w s = 1) ∧\n    (∀ x y a b, q x y a b = ∑ s, w s *\n      (if s.1 x = a ∧ s.2 y = b then 1 else 0))\n\n/-- The highest efficiency, as a supremum, at which every box is local after loss. -/\nnoncomputable def cope2021EtaStar (m : ℕ) : ℝ :=\n  sSup {η : ℝ | 0 ≤ η ∧ η ≤ 1 ∧\n    ∀ p : Fin m → Fin m → Bool → Bool → ℝ, cope2021IsNSBox p → cope2021IsLocal (cope2021Lossy η p)}\n\n/-- Cope's symmetric binary-outcome no-signalling detection threshold conjecture. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m → cope2021EtaStar m = 4 / (m + 4)\n",
+    "state": "preparing",
+    "target_digest": "8e3511a19ac44b5967256e0e28b3606595b5f1373b9edf90be65b17c2f86d066"
+  },
+  "target_id": "proposition"
+}
